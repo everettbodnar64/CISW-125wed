@@ -1,0 +1,472 @@
+#Ths information comes from both my noggin and the offical bioshock wiki.https://bioshock.fandom.com/wiki/BioShock_Wiki
+#Some of the named characters are not fully fleshed out in the game, so some of the information is put as unknown or resident of Rapture>
+#Videos used for help on this part [https://youtu.be/89cGQjB5R4M?si=HYWjS-ej3Xx7YnqR] and https://youtu.be/qcbcxZOYtr4?si=6p8taIjqFBECMh5V
+#Also the information is printed above the menu.
+def show_all_characters():
+
+    print("\n====== BIOSHOCK CHARACTER LIST ======")
+
+    for number, name in enumerate(characters, start=1):
+        print(str(number) + ". " + name)
+
+
+#Video Used  for For Loops help https://youtu.be/rRTjPnVooxE?si=bJc32mza8MHQ8d_U
+#Video used for .casefold help https://youtu.be/C7CBXLXGiOs?si=_kWbjkHZ0s0ClaUr
+#Video used for .strip help https://youtu.be/aQJlsmTGExc?si=hfaTgwA8Cx1iuCUQ
+def print_character_information(name, information):
+
+    print("\n" + "=" * 45)
+    print("Name:", name)
+    print("Role:", information.get("role", "Unknown"))
+    print("Background:", information.get("background", "Unknown"))
+    print("Personality:", information.get("personality", "Unknown"))
+    print("Connection:", information.get("connection", "Unknown"))
+
+
+def search_character():
+
+    search = input("\nEnter a character's name: ").strip().casefold()
+
+    if not search:
+        print("Please enter a character's name.")
+        return
+
+    matches = [
+        (name, information)
+        for name, information in characters.items()
+        if search in name.casefold()
+    ]
+
+    if not matches:
+        print("\nCharacter not found. Please try again.")
+        return
+
+    for name, information in matches:
+        print_character_information(name, information)
+
+def show_complete_encyclopedia():
+
+    print("\n====== COMPLETE ENCYCLOPEDIA ======")
+
+    for name, information in characters.items():
+
+        print("\n" + "=" * 45)
+        print("Name:", name)
+        print("Role:", information.get("role", "Unknown"))
+        print("Background:", information.get("background", "Unknown"))
+        print("Personality:", information.get("personality", "Unknown"))
+        print("Connection:", information.get("connection", "Unknown"))
+
+def count_characters():
+
+    total = len(characters)
+    print("\nTotal characters:", total)
+    return total
+
+#Video for help with menu https://youtu.be/63nw00JqHo0?si=DQ50f338DGDA6Ty7
+#Video for help understneding user inputs https://youtu.be/DB9Cq6TSTuQ?si=YQwjIlU76ALdJbxO
+#Video for help with If/Else statements https://youtu.be/Zp5MuPOtsSY?si=vrwif6M5wzO10BIc
+def main():
+
+    while True:
+
+        print("\n================================")
+        print("       BIOSHOCK ENCYCLOPEDIA")
+        print("================================")
+
+        print("1. View all characters")
+        print("2. Search for a character")
+        print("3. View complete encyclopedia")
+        print("4. Count characters")
+        print("5. Exit")
+
+        choice = input("\nChoose an option: ").strip()
+
+        if choice == "1":
+            show_all_characters()
+
+        elif choice == "2":
+            search_character()
+
+        elif choice == "3":
+            show_complete_encyclopedia()
+
+        elif choice == "4":
+            count_characters()
+
+        elif choice == "5":
+            print("\nThank you for exploring Rapture with me!")
+            break
+
+        else:
+            print("\nInvalid choice. Enter a number from 1 to 5.")
+
+#This information comes from both my noggin and the offical bioshock wiki.https://bioshock.fandom.com/wiki/BioShock_Wiki
+characters = {
+    "Albert Milonakis": {
+        "role": "Rapture Resident",
+        "background": "A named resident of Rapture whose personal history is not extensively documented.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Andrew Ryan": {
+        "role": "Founder of Rapture",
+        "background": "A wealthy industrialist who built an underwater city where individuals could live without government interference.",
+        "personality": "Ambitious, intelligent, stubborn, and controlling.",
+        "connection": "His political and economic beliefs shape the entire city and also causes eventual its downfall."
+    },
+
+    "Angelina": {
+        "role": "Rapture Resident",
+        "background": "A minor citizen identified in the game's character records.",
+        "personality": "Unknown",
+        "connection": "citizen of Rapture"
+    },
+
+    "Anna Culpepper": {
+        "role": "Singer and Journalist",
+        "background": "A singer who became a critic of Andrew Ryan and his government.",
+        "personality": "Independent, outspoken, and courageous.",
+        "connection": "Her criticism of Ryan made her a target."
+    },
+
+    "Anton Kinkaide": {
+        "role": "Rapture Resident",
+        "background": "A minor character associated with Rapture.",
+        "personality": "Not fully established.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Anya Andersdotter": {
+        "role": "Rapture Resident",
+        "background": "A citizen whose name appears in the game's character records.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Atlas": {
+        "role": "Supporting Character and Antagonist",
+        "background": "A man who contacts Jack over the radio and offers to guide him through Rapture.",
+        "personality": "Persuasive, manipulative, and intelligent.",
+        "connection": "His true identity is Frank Fontaine."
+    },
+
+    "Bill McDonagh": {
+        "role": "Engineer",
+        "background": "Helped maintain Rapture's infrastructure and worked for Andrew Ryan.",
+        "personality": "Hardworking, practical, and outspoken.",
+        "connection": "Eventually becomes critical of Ryan's leadership."
+    },
+
+    "Big Daddy": {
+        "role": "Genetically Enhanced Protector",
+        "background": "A heavily armored and genetically modified human who protects the Little Sisters do to being genetically modified to needing the ADAM the little sisters produce.",
+        "personality": "Loyal, protective, and aggressive.",
+        "connection": "Central to the game's combat and moral choices."
+    },
+
+    "Brenda": {
+        "role": "Rapture Resident",
+        "background": "A minor citizen associated with the events and population of Rapture.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Brigid Tenenbaum": {
+        "role": "Genetic Scientist",
+        "background": "Helped discover ADAM and develop the Little Sisters.",
+        "personality": "Intelligent, compassionate, and regretful.",
+        "connection": "Helps Jack rescue the Little Sisters."
+    },
+
+    "Charley": {
+        "role": "Rapture Resident",
+        "background": "A minor character listed among Rapture's residents.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Diane McClintock": {
+        "role": "Rapture Citizen",
+        "background": "A supporter of Andrew Ryan whose audio recordings reveal information about the city.",
+        "personality": "Loyal, emotional, and devoted.",
+        "connection": "Her recordings help explain Ryan's influence over ordinary citizens."
+    },
+
+    "Dieter Sonnekalb": {
+        "role": "Rapture Resident",
+        "background": "A minor character associated with Rapture.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Frank Fontaine": {
+        "role": "Main Antagonist",
+        "background": "A criminal mastermind who uses deception and manipulation to gain control of Rapture.",
+        "personality": "Greedy, intelligent, selfish, and ruthless.",
+        "connection": "Creates the Atlas identity to manipulate Jack and challenge Andrew Ryan."
+    },
+
+    "Gregory": {
+        "role": "Rapture Resident",
+        "background": "A minor character associated with Rapture.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Hector Rodriguez": {
+        "role": "Rapture Resident",
+        "background": "A minor character associated with Rapture.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "J.S. Steinman": {
+        "role": "Surgeon",
+        "background": "A plastic surgeon who becomes obsessed with creating perfect appearances through surgery.",
+        "personality": "Unstable, obsessive, and cruel.",
+        "connection": "One of Jack's enemies in the Medical Pavilion."
+    },
+
+    "Jack": {
+        "role": "Main Protagonist",
+        "background": "Survives a plane crash and discovers the underwater city of Rapture.",
+        "personality": "Determined, resourceful, and adaptable.",
+        "connection": "The player controls Jack as he uncovers the truth about his identity."
+    },
+
+    "Jasmine Jolene": {
+        "role": "Performer",
+        "background": "A dancer who becomes involved with Andrew Ryan and the events surrounding Jack's creation.",
+        "personality": "Ambitious and vulnerable.",
+        "connection": "Her story helps explain Jack's origins."
+    },
+
+    "Johnny": {
+        "role": "Rapture Resident",
+        "background": "A minor character associated with Rapture.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Julie Langford": {
+        "role": "Botanist and Scientist",
+        "background": "A scientist who studies plant life and develops ways to grow vegetation in Rapture.",
+        "personality": "Intelligent, determined, and ambitious.",
+        "connection": "Her work is important to the Arcadia section of the game."
+    },
+
+    "Kyburz": {
+        "role": "Engineer",
+        "background": "Stanley Kyburz works on engineering projects in Rapture, including the research facilities in Hephaestus.",
+        "personality": "Intelligent and technically skilled.",
+        "connection": "His research and recordings help Jack understand the city's machinery."
+    },
+
+    "Kyle Fitzpatrick": {
+        "role": "Rapture Resident",
+        "background": "A minor character associated with the underwater city.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Leta": {
+        "role": "Rapture Resident",
+        "background": "A minor citizen identified in the game's character records.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Lloyd Webster": {
+        "role": "Rapture Resident",
+        "background": "A minor character associated with the city.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Marianne Dellahunt": {
+        "role": "Rapture Resident",
+        "background": "A named citizen whose personal story is not extensively documented.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Little Sisters": {
+        "role": "Genetically Modified Children",
+        "background": "Young girls who have been genetically altered to collect ADAM from corpses.",
+        "personality": "Innocent, childlike, and manipulated.",
+        "connection": "Central to the game's moral choices and the consequences of Rapture's experiments."
+    },
+
+    "Mariska Lutz": {
+        "role": "Rapture Resident",
+        "background": "A member of the Lutz family living in Rapture.",
+        "personality": "Unknown.",
+        "connection": "Connected to the Lutz family and the city's population."
+    },
+
+    "Martin Finnegan": {
+        "role": "Antagonist",
+        "background": "A dangerous resident encountered by Jack in Neptune's Bounty.",
+        "personality": "Aggressive and threatening.",
+        "connection": "Uses ice-based abilities and becomes an obstacle for Jack."
+    },
+
+    "Masha Lutz": {
+        "role": "Child and Little Sister",
+        "background": "A young girl connected to the Lutz family who becomes a Little Sister.",
+        "personality": "Childlike.",
+        "connection": "Represents the tragic consequences of the experiments performed on children."
+    },
+
+    "Pablo Navarro": {
+        "role": "Rapture Resident",
+        "background": "A minor character associated with Rapture.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Paparazzi": {
+        "role": "Rapture Citizen",
+        "background": "A character identified by a descriptive name rather than a documented personal identity.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Peach Wilkins": {
+        "role": "Smuggler",
+        "background": "A smuggler operating in Neptune's Bounty who becomes suspicious of Jack.",
+        "personality": "Aggressive, suspicious, and protective.",
+        "connection": "Attempts to stop Jack from progressing through his territory."
+    },
+
+    "Pierre Gobbi": {
+        "role": "Rapture Resident",
+        "background": "A named individual associated with the underwater city.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Roland Wallace": {
+        "role": "Rapture Resident",
+        "background": "A named citizen connected to the history of Rapture.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Rose": {
+        "role": "Rapture Resident",
+        "background": "A minor character identified in the game's character records.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+    
+    "Rapture": {
+        "role": "Underwater City",
+        "background": "A fictional underwater city built by Andrew Ryan as a utopia for the elite.",
+        "personality": "None.",
+        "connection": "The setting of the BioShock series, where all events unfold."
+    },
+
+    "Sammy G.": {
+        "role": "Rapture Resident",
+        "background": "A named individual associated with the city.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+    "Splicers": {
+        "role": "Genetically Altered Psychotic Humans",
+        "background": "Individuals who have overused ADAM and become mentally unstable and physically deformed.",
+        "personality": "Aggressive, unpredictable, and violent.",
+        "connection": "Serve as the primary enemies Jack encounters throughout Rapture."
+    },
+
+    "Samuel Lutz": {
+        "role": "Rapture Resident",
+        "background": "A member of the Lutz family living in Rapture.",
+        "personality": "Unknown.",
+        "connection": "Connected to the Lutz family and the events affecting its members."
+    },
+
+    "Sander Cohen": {
+        "role": "Artist and Antagonist",
+        "background": "A famous artist who becomes obsessed with his work and loses his sanity.",
+        "personality": "Creative, unstable, dramatic, and violent.",
+        "connection": "Controls Fort Frolic and forces Jack into his twisted artistic projects."
+    },
+
+    "Silas Cobb": {
+        "role": "Antagonist",
+        "background": "A former follower of Sander Cohen.",
+        "personality": "Aggressive and dangerous.",
+        "connection": "Becomes one of the targets in Cohen's artistic masterpiece."
+    },
+
+    "Steve Barker": {
+        "role": "Rapture Resident",
+        "background": "A named citizen associated with the underwater city.",
+        "personality": "Unknown.",
+        "connection": "One of the lesser-known individuals in Rapture."
+    },
+
+    "Sullivan": {
+        "role": "Security Officer",
+        "background": "A security official working under Andrew Ryan.",
+        "personality": "Strict, loyal, and suspicious.",
+        "connection": "Helps enforce Ryan's authority and appears in recordings throughout the game."
+    },
+
+    "Tasha Denu": {
+        "role": "Rapture Resident",
+        "background": "A named individual associated with the city.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Timmy H.": {
+        "role": "Rapture Resident",
+        "background": "A minor individual identified in the character records.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Winston Hoffner": {
+        "role": "Rapture Resident",
+        "background": "A named individual associated with the city of Rapture.",
+        "personality": "Unknown.",
+        "connection": "citizen of Rapture."
+    },
+
+    "Yi Suchong": {
+        "role": "Research Scientist",
+        "background": "A scientist responsible for important genetic research, plasmids, and experiments involving the Little Sisters.",
+        "personality": "Brilliant, cold, selfish, and ambitious.",
+        "connection": "His scientific discoveries helped create the technology that changed Rapture."
+    },
+
+    "Ada Smith": {
+        "role": "Mentioned Individual",
+        "background": "A named individual referenced in the wider BioShock character records.",
+        "personality": "Unknown.",
+        "connection": "A mentioned figure rather than a major on-screen character."
+    },
+
+    "Adam Smith": {
+        "role": "Mentioned Individual",
+        "background": "A named individual referenced in the wider BioShock character records.",
+        "personality": "Unknown.",
+        "connection": "A mentioned figure rather than a major on-screen character."
+    },
+
+    "Lt. Smith": {
+        "role": "Military Officer",
+        "background": "A named officer referenced in the BioShock character overview.",
+        "personality": "Unknown.",
+        "connection": "A minor mentioned character if the bad ending is chosen."
+    }
+}
+
+
+if __name__ == "__main__":
+    main()
